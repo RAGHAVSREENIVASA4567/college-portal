@@ -1,6 +1,13 @@
 # Integrated College Management & Student Services Portal
 HTML · CSS · JavaScript · jQuery (AJAX) · PHP (PDO) · MySQL
 
+## Technologies
+- PHP — backend API and database access (PDO)
+- JavaScript and jQuery — frontend interactions and AJAX
+- HTML — page structure
+- CSS — responsive styling
+- SQLite (local default) or MySQL — database
+
 ## Files
 | File | Purpose |
 |---|---|
