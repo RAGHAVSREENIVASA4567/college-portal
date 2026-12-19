@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyothy Institute of Technology - Student Portal</title>
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<header>
+  <div class="brand"><div class="logo">JIT</div><div><h1>Jyothy Institute of Technology</h1><small>Integrated College Management &amp; Student Services Portal</small></div></div>
+  <div id="userbox"></div>
+</header>
+<nav id="tabs">
+  <button class="tab active" data-tab="home">🏠 Dashboard</button>
+  <button class="tab" data-tab="admission">📝 Admission</button>
+  <button class="tab" data-tab="fees">💳 Fee Payment</button>
+  <button class="tab" data-tab="leave">🗓 Leave</button>
+  <button class="tab" data-tab="profile">👤 Profile</button>
+  <button class="tab" data-tab="status">📊 Status</button>
+</nav>
+<div id="msg" role="alert"></div>
+<main>
+
+<!-- LOGIN -->
+<section id="loginbox" class="card" style="display:none">
+  <h2>Student Login</h2>
+  <form id="loginForm" class="row"><input name="register_no" id="reg" placeholder="Register No (demo: JIT2026001)" required><button class="btn">Login</button></form>
+  <p class="muted">New student? Use the <b>Admission</b> tab to apply — you are logged in automatically afterwards.</p>
+</section>
+
+<!-- HOME -->
+<section id="home" class="panel">
+  <div class="card"><h2 id="welcome">Welcome</h2><p class="muted" id="welcomeSub"></p></div>
+  <div class="grid" id="stats"></div>
+</section>
+
+<!-- ADMISSION -->
+<section id="admission" class="panel" hidden>
+  <div class="card"><h2>Admission Application</h2>
+  <form id="admForm" novalidate class="form-grid">
+    <label>Student Name<input name="name" required></label>
+    <label>Date of Birth<input type="date" name="dob" required></label>
+    <label>Gender<select name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+    <label>Email ID<input type="email" name="email" required></label>
+    <label>Mobile Number<input name="mobile" maxlength="10" required></label>
+    <label>Qualifying Examination<input name="exam" placeholder="e.g. PUC / 12th" required></label>
+    <label>Percentage / CGPA (as %)<input name="percentage" required></label>
+    <label>Course Selection<select name="course" id="courseSel" required></select></label>
+    <label>Preferred Mode of Study<select name="mode" required><option value="">Select</option><option>Full-time</option><option>Part-time</option><option>Online</option></select></label>
+    <label class="full">Address<textarea name="address" rows="2" required></textarea></label>
+    <div class="full"><button class="btn">Submit Application</button></div>
+  </form></div>
+  <div id="admResult"></div>
+</section>
+
+<!-- FEES -->
+<section id="fees" class="panel" hidden>
+  <div class="card"><h2>Fee Payment</h2><div id="feeInfo" class="grid"></div>
+  <form id="feeForm" class="form-grid">
+    <label>Payment Amount (₹)<input name="amount" id="payAmt" type="number" min="1" step="0.01" required></label>
+    <label>Payment Method<select name="method" required><option value="">Select</option><option>UPI</option><option>Credit Card</option><option>Debit Card</option><option>Net Banking</option></select></label>
+    <div class="full"><b>Remaining after payment: <span id="remaining">-</span></b> <span class="muted">(simulated payment – no real gateway)</span></div>
+    <div class="full"><button class="btn">Pay Now</button></div>
+  </form></div>
+  <div id="receiptBox"></div>
+</section>
+
+<!-- LEAVE -->
+<section id="leave" class="panel" hidden>
+  <div class="card"><h2>Leave Application</h2>
+  <form id="leaveForm" class="form-grid">
+    <label>Register Number<input name="register_no" id="lvReg" required></label>
+    <label>Leave Type<select name="type" required><option value="">Select</option><option>Sick</option><option>Casual</option><option>Emergency</option><option>Academic</option></select></label>
+    <label>Start Date<input type="date" name="start" required></label>
+    <label>End Date<input type="date" name="end" required></label>
+    <label class="full">Reason<textarea name="reason" rows="3" required></textarea></label>
+    <div class="full"><button class="btn">Submit Leave Request</button></div>
+  </form></div>
+  <div class="card"><h3>My Leave Requests</h3><div id="leaveTable"></div></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="panel" hidden>
+  <div class="card"><h2>Student Profile</h2><div id="profView" class="grid"></div>
+  <button class="btn ghost" id="editToggle" style="margin-top:12px">✏️ Edit Contact Details</button>
+  <form id="profForm" class="form-grid" hidden>
+    <label>Email ID<input type="email" name="email" required></label>
+    <label>Mobile Number<input name="mobile" maxlength="10" required></label>
+    <label class="full">Address<textarea name="address" rows="2" required></textarea></label>
+    <div class="full"><button class="btn">Save Changes</button></div>
+  </form></div>
+</section>
+
+<!-- STATUS -->
+<section id="status" class="panel" hidden>
+  <div class="card"><h3>Admission</h3><div id="stAdm"></div></div>
+  <div class="card"><h3>Fee Payments</h3><div id="stPay"></div></div>
+  <div class="card"><h3>Leave Applications</h3><div id="stLeave"></div></div>
+  <div id="detail"></div>
+</section>
+</main>
+<footer>© 2026 Jyothy Institute of Technology · Student Services Portal</footer>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="assets/app.js?v=20261219"></script>
+</body></html>

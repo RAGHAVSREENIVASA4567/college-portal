@@ -1,0 +1,6 @@
+.env
+.env.*
+!.env.example
+college_portal.sqlite
+college_portal.sqlite-*
+*.log
