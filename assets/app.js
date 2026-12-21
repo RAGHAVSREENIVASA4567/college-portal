@@ -25,7 +25,7 @@ $(function () {
     $('.panel').hide(); $('#' + t).fadeIn(150);
     $('#loginbox').toggle(!loggedIn && t !== 'admission');
     if (!loggedIn && t !== 'admission') { $('.panel:visible').hide(); return; }
-    ({home: loadHome, fees: loadFees, leave: loadLeave, profile: loadProfile, status: loadStatus})[t]?.();
+    ({home: loadHome, admission: loadAdmission, fees: loadFees, leave: loadLeave, profile: loadProfile, status: loadStatus})[t]?.();
   }
   $('.tab').on('click', function () { showTab($(this).data('tab')); });
 
@@ -90,6 +90,14 @@ $(function () {
       ['Email', esc(a.email)], ['Mobile', esc(a.mobile)], ['Address', esc(a.address)], ['Qualification', esc(a.qualifying_exam) + ' (' + esc(a.percentage) + '%)'],
       ['Course', esc(a.course_name)], ['Mode of Study', esc(a.study_mode)], ['Status', badge(a.status)], ['Applied On', esc(a.applied_on)]]);
   }
+  function loadAdmission() {
+    if (!loggedIn) return;
+    api('dashboard', {}, r => {
+      const ref = r.data.admission?.reference_no;
+      if (!ref) return $('#admResult').empty();
+      api('admission_summary', {ref}, result => $('#admResult').html(admHtml(result.data)));
+    });
+  }
   $('#admForm').on('submit', function (e) {
     e.preventDefault(); if (!validate($(this))) return flash(false, 'Please correct the highlighted fields.');
     api('admission', $(this).serialize(), r => {
@@ -124,6 +132,7 @@ $(function () {
       this.reset();
       loadFees();
       loadHome();
+      loadAdmission();
       loadStatus();
     });
   });
